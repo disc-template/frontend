@@ -1,9 +1,9 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 
 import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 
-import { useUser } from 'common/contexts/UserContext';
+import { useUser } from '@/common/contexts/UserContext';
 
 const Container = styled.div`
   display: flex;
@@ -36,7 +36,7 @@ export default function AuthCallback() {
         }
 
         const response = await fetch(
-          `${process.env.REACT_APP_BACKEND_URL}/auth/callback`,
+          `${import.meta.env.VITE_APP_BACKEND_URL}/auth/callback`,
           {
             method: 'POST',
             credentials: 'include',
