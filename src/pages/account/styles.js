@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-import { Button } from 'common/components/Button';
+import { Button } from 'common/components/form/Button';
 
 export const StyledForm = styled.form`
   display: flex;
@@ -12,6 +12,10 @@ export const StyledForm = styled.form`
   margin-top: 40px;
 `;
 
+export const InputTitle = styled.span`
+  margin-right: 2px;
+  text-align: left;
+`;
 export const StyledInput = styled.input`
   font-size: 1rem;
   padding: 8px;

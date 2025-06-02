@@ -23,7 +23,6 @@ export function UserProvider({ children }) {
 
   const checkAuth = async () => {
     const token = localStorage.getItem('authToken');
-    console.log('Token from localStorage:', token);
 
     try {
       const response = await fetch(buildUrl('/auth/me'), {
@@ -38,7 +37,6 @@ export function UserProvider({ children }) {
       }
 
       const userData = await response.json();
-      console.log('User data:', userData);
       setUser(userData);
       return true;
     } catch (error) {
@@ -88,6 +86,7 @@ export function UserProvider({ children }) {
         throw new Error('Logout failed');
       }
 
+      localStorage.removeItem('authToken');
       setUser(null);
       return true;
     } catch (error) {
@@ -115,11 +114,14 @@ export function UserProvider({ children }) {
 
   const requestPasswordReset = async (email) => {
     try {
+      const access_token = localStorage.getItem('authToken');
       const response = await fetch(buildUrl('/auth/reset-password'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          Authorization: `Bearer ${access_token}`,
         },
+        credentials: 'include',
         body: JSON.stringify({ email }),
       });
 
