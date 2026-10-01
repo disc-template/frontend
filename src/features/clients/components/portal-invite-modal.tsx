@@ -1,0 +1,83 @@
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/common/components/ui/dialog';
+import { Button } from '@/common/components/ui/button';
+import { Loader2 } from 'lucide-react';
+import type { User } from '@/features/clients/data/schema';
+
+interface PortalInviteModalProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  lead: User | null;
+  onConfirm: () => void;
+  isLoading?: boolean;
+}
+
+export function PortalInviteModal({
+  open,
+  onOpenChange,
+  lead,
+  onConfirm,
+  isLoading = false,
+}: PortalInviteModalProps) {
+  if (!lead) {
+    return null;
+  }
+
+  const handleConfirm = () => {
+    onConfirm();
+  };
+
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(open) => {
+        // Prevent closing while loading
+        if (!isLoading) {
+          onOpenChange(open);
+        }
+      }}
+    >
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Invite client to portal</DialogTitle>
+          <DialogDescription className='space-y-2 pt-2'>
+            <p>
+              This will email a secure link to create a password and access the
+              client dashboard.
+            </p>
+            <p>
+              Portal invites are sent automatically once contract signing and
+              any required deposit or card-on-file steps are complete. Use this
+              only to resend or recover a missed invite.
+            </p>
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <Button
+            variant='outline'
+            onClick={() => onOpenChange(false)}
+            disabled={isLoading}
+          >
+            Cancel
+          </Button>
+          <Button onClick={handleConfirm} disabled={isLoading}>
+            {isLoading ? (
+              <>
+                <Loader2 className='h-4 w-4 animate-spin mr-2' />
+                Sending...
+              </>
+            ) : (
+              'Send Invite'
+            )}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}

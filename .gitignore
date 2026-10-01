@@ -7,9 +7,13 @@
 
 # testing
 /coverage
+/playwright-report/
+/test-results/
+/e2e/portfolio/.auth/
 
 # production
 /build
+/dist
 
 # secrets
 .env

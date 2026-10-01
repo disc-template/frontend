@@ -1,0 +1,942 @@
+.requestForm {
+  font-family: 'Roboto', Arial, sans-serif;
+  background: #fff;
+  max-width: 1140px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0;
+
+  .form-section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 2.5rem 0 1.5rem 0;
+    color: #222;
+    text-align: left;
+    letter-spacing: 0.01em;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem 0;
+    margin-bottom: 2.5rem;
+    width: 100%;
+  }
+
+  .form-field {
+    position: relative;
+    margin-bottom: 0.5rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Long / multi-line labels: keep copy above the control so it never overlaps values */
+  .form-field-label-above {
+    gap: 0.35rem;
+
+    .form-floating-label {
+      position: static !important;
+      left: auto !important;
+      top: auto !important;
+      transform: none !important;
+      margin: 0 0 0.2rem 0;
+      padding: 0 0.1rem 0 0;
+      font-size: 0.95rem;
+      line-height: 1.35;
+      color: #757575;
+      white-space: normal !important;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      pointer-events: none;
+      z-index: 2;
+      background: #fff;
+    }
+
+    .form-floating-label.form-label--active {
+      font-size: 0.875rem;
+      color: #004d40;
+    }
+
+    .form-input,
+    .form-select {
+      margin-top: 0;
+      flex: 0 0 auto;
+    }
+  }
+
+  /* Referral step: one column so long labels are not squeezed into narrow grid cells */
+  .form-grid.step-referral-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem 0 !important;
+  }
+
+  .form-floating-label {
+    position: absolute;
+    left: 0.1rem;
+    top: 1.25rem;
+    font-size: 1.08rem;
+    color: #757575;
+    pointer-events: none;
+    transition: all 0.22s cubic-bezier(0.4,0,0.2,1);
+    background: #fff;
+    padding: 0 0.2em;
+    z-index: 2;
+    font-family: 'Roboto', Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .form-label--active {
+    top: -1.1rem;
+    left: 0.05rem;
+    font-size: 0.89rem;
+    color: #004d40;
+    background: #fff;
+    z-index: 2;
+    letter-spacing: 0.01em;
+  }
+  .form-label--error {
+    color: #d32f2f;
+  }
+
+  .form-input {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    border: none;
+    border-bottom: 2px solid #bdbdbd;
+    border-radius: 0;
+    background: transparent;
+    font-size: 16px;
+    color: rgba(0,0,0,0.87);
+    padding: 0 0 0.4rem 0;
+    margin-bottom: 0.1rem;
+    transition: border-color 0.2s;
+    box-shadow: none;
+    outline: none;
+    height: 40px;
+    font-family: 'Roboto', Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.2;
+    box-sizing: border-box;
+    
+    // Textarea specific styles - removed all padding
+    &[data-type="textarea"] {
+      min-height: 80px;
+      resize: vertical;
+      padding: 0;
+      height: auto;
+    }
+  }
+  .form-input:focus {
+    border-bottom: 2px solid #00897b;
+  }
+  .form-input:disabled {
+    background: #f5f5f5;
+    color: #aaa;
+  }
+
+  .form-select {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    border: none;
+    border-bottom: 2px solid #bdbdbd;
+    border-radius: 0;
+    background: transparent;
+    font-size: 16px;
+    color: rgba(0,0,0,0.87);
+    padding: 0 36px 0.4rem 0;
+    margin-bottom: 0.1rem;
+    transition: border-color 0.2s;
+    box-shadow: none;
+    outline: none;
+    appearance: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    height: 40px;
+    font-family: 'Roboto', Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.2;
+    box-sizing: border-box;
+  }
+  .form-select:focus {
+    border-bottom: 2px solid #00897b;
+  }
+  .form-select:disabled {
+    background: #f5f5f5;
+    color: #aaa;
+  }
+
+  .form-select-arrow {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    height: 18px;
+    width: 18px;
+  }
+
+  .form-select-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.13);
+    border-radius: 2px 2px 4px 4px;
+    z-index: 10;
+    margin-top: 0.2rem;
+    padding: 0.3rem 0;
+    min-width: 100%;
+    border-top: 3px solid transparent;
+  }
+  .form-select-menu--open {
+    border-top: 3px solid #00897b;
+  }
+  .form-select-option {
+    padding: 0.7rem 1.2rem;
+    font-size: 1.08rem;
+    color: #222;
+    cursor: pointer;
+    background: #fff;
+    border: none;
+    text-align: left;
+    width: 100%;
+    transition: background 0.15s;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+    line-height: 1.4;
+  }
+
+  /* Checkbox / radio / dropdown options — wrap between words only */
+  .form-option-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .form-option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    max-width: 100%;
+    cursor: pointer;
+    margin: 0;
+    font-size: clamp(15px, 2.8vw, 18px);
+    line-height: 1.35;
+    color: #444;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  .form-option-label input[type='checkbox'],
+  .form-option-label input[type='radio'] {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .form-option-box,
+  .form-option-menu-item,
+  .form-option-trigger-text,
+  .form-option-button {
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+    line-height: 1.4;
+  }
+
+  .form-option-menu-item {
+    display: block;
+    padding: 12px 16px;
+    font-size: clamp(15px, 2.8vw, 17px);
+    cursor: pointer;
+    background: #fff;
+    color: #222;
+    border: none;
+    text-align: left;
+    width: 100%;
+    box-sizing: border-box;
+    transition: background 0.15s;
+  }
+
+  .form-option-menu-item:hover,
+  .form-option-menu-item:focus {
+    background: #f5f5f5;
+  }
+
+  .form-option-button {
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  .form-prose {
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+    line-height: 1.55;
+  }
+
+  .form-option-table-cell {
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+  .form-select-option:hover, .form-select-option:focus {
+    background: #e0f2f1;
+    color: #00897b;
+  }
+
+  .services-select-field {
+    .form-option-trigger-text {
+      padding-right: 2rem;
+    }
+  }
+
+  .required {
+    color: #d32f2f;
+    margin-left: 0.2em;
+    font-size: 1.1em;
+    vertical-align: middle;
+  }
+
+  .form-error {
+    color: #d32f2f;
+    font-size: 0.97rem;
+    margin-top: 0.1rem;
+    margin-bottom: 0.5rem;
+    min-height: 1.2em;
+  }
+
+  .form-validation-banner {
+    margin: 0 0 1rem 0;
+    padding: 0.85rem 1rem;
+    border-radius: 4px;
+    border-left: 4px solid #d32f2f;
+    background: #ffebee;
+    color: #5d1a1a;
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+
+  .step-buttons-row {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Scope primary actions — avoid step nav & custom dropdown triggers (plain `button` inside `.requestForm`). */
+  .step-buttons-row :is(button, .button),
+  .button-row :is(button, .button) {
+    background: #00897b;
+    color: #fff;
+    border: none;
+    border-radius: 2px;
+    padding: 0.5rem 2rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    min-width: 120px;
+    &:disabled {
+      background: #bdbdbd;
+      cursor: not-allowed;
+    }
+    &:hover:not(:disabled) {
+      background: #26a69a;
+    }
+  }
+
+  .card {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: 0;
+  }
+
+  .form-description {
+    color: #666;
+    font-size: 0.98rem;
+    margin-bottom: 0.5rem;
+  }
+
+  @media (max-width: 600px) {
+    max-width: 100vw;
+    .form-grid {
+      grid-template-columns: 1fr;
+      gap: 1rem 0;
+    }
+    padding: 0 1.2rem;
+    .form-section-title {
+      font-size: 1.15rem;
+      margin: 1.5rem 0 1rem 0;
+    }
+    
+    // Mobile-specific improvements for Step8ServicesInterested
+    .form-floating-label {
+      font-size: 14px;
+      white-space: normal;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    
+    .form-label--active {
+      font-size: 12px;
+    }
+    
+    // Mobile-specific textarea height adjustments - removed all padding
+    .form-input[data-type="textarea"] {
+      min-height: 80px;
+      height: auto;
+      padding: 0;
+      line-height: 1.4;
+      margin-top: 50px;
+    }
+    
+    // Mobile vertical stacking for Client Demographics step
+    .form-field {
+      grid-column: 1 / -1 !important;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .form-section-title {
+      font-size: 1rem;
+    }
+    .form-grid {
+      gap: 0.7rem 0;
+    }
+    padding: 0 0.7rem;
+    
+    // Extra small mobile textarea adjustments - removed all padding
+    .form-input[data-type="textarea"] {
+      min-height: 80px;
+      padding: 0;
+      margin-top: 50px;
+    }
+    
+    // Extra small mobile vertical stacking
+    .form-field {
+      margin-bottom: 1.2rem;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .requestForm {
+      padding: 0;
+    }
+    .form-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem 2rem;
+    }
+    .progress-bar-container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+    .form-floating-label {
+      position: absolute;
+      left: 0.1rem;
+      top: -0.6rem;
+      font-size: 1rem;
+      color: #757575;
+      pointer-events: none;
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      background: #fff;
+      padding: 0 0.2em;
+      z-index: 2;
+      font-family: "Roboto", Arial, sans-serif;
+      font-weight: 400;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .form-label--active {
+      top: -1.2rem;
+      font-size: 0.92rem;
+      color: #009688;
+      font-weight: 500;
+      transform: scale(0.98);
+    }
+  }
+  @media (min-width: 1024px) {
+    .form-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem 2rem;
+    }
+  }
+  // Remove or comment out the 2-column and 3-column grid breakpoints
+  /*
+  @media (min-width: 601px) and (max-width: 899px) {
+    .form-grid {
+      grid-template-columns: repeat(2, minmax(180px, 1fr));
+      gap: 1.5rem 1.5rem;
+    }
+  }
+  @media (min-width: 900px) and (max-width: 1199px) {
+    .form-grid {
+      grid-template-columns: repeat(3, minmax(200px, 1fr));
+      gap: 1.5rem 1.5rem;
+    }
+  }
+  @media (min-width: 1200px) {
+    .form-grid {
+      grid-template-columns: repeat(4, minmax(220px, 1fr));
+      gap: 2rem 2rem;
+    }
+  }
+  */
+
+  // Mobile-specific label positioning (non-floating)
+  @media (max-width: 899px) {
+    .form-floating-label {
+      position: absolute;
+      display: block;
+      left: 0.1rem;
+      top: -0.5rem;
+      font-size: 1rem;
+      color: #333;
+      background: #fff;
+      padding: 0 0.2em;
+      white-space: normal;
+      pointer-events: none;
+      z-index: 2;
+      transition: all 0.22s cubic-bezier(0.4,0,0.2,1);
+    }
+    .form-label--active {
+      top: -1.1rem;
+      left: 0.05rem;
+      font-size: 0.89rem;
+      color: #00897b;
+      background: #fff;
+      z-index: 2;
+      letter-spacing: 0.01em;
+    }
+
+    .services-select-field {
+      gap: 0.35rem;
+
+      .form-floating-label {
+        position: static;
+        left: auto;
+        top: auto;
+        display: block;
+        margin: 0 0 0.35rem 0;
+        padding: 0;
+        background: transparent;
+        font-size: 1rem;
+        line-height: 1.3;
+        pointer-events: none;
+      }
+
+      .form-label--active {
+        position: static;
+        left: auto;
+        top: auto;
+        margin: 0 0 0.35rem 0;
+        padding: 0;
+        background: transparent;
+        font-size: 1rem;
+        color: #00897b;
+        letter-spacing: 0;
+      }
+
+      .form-option-trigger-text {
+        margin-top: 0;
+        min-height: 44px !important;
+        padding-top: 0.25rem;
+      }
+    }
+  }
+
+  // Override grid layout for Step 2 (Home Details) only
+  .step-2-home .form-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  // Desktop-specific label positioning (floating with different starting position)
+  @media (min-width: 900px) {
+    .form-field {
+      flex-direction: column;
+      align-items: stretch;
+      position: relative;
+      width: 100%;
+    }
+    .form-floating-label {
+      display: block;
+      position: absolute;
+      left: 0.1rem;
+      top: 0.4rem;
+      background: none;
+      font-size: 1.08rem;
+      color: #757575;
+      margin-bottom: 0;
+      padding: 0;
+      white-space: normal;
+      pointer-events: auto;
+      z-index: 2;
+      transition: color 0.22s cubic-bezier(0.4,0,0.2,1), font-size 0.22s cubic-bezier(0.4,0,0.2,1), top 0.22s cubic-bezier(0.4,0,0.2,1);
+    }
+    .form-label--active {
+      color: #00897b;
+      font-size: 0.95rem;
+      background: none;
+      top: -1.1rem;
+      margin-bottom: 0;
+    }
+    .form-input, .form-select {
+      width: 100%;
+      margin-bottom: 0.1rem;
+      position: relative;
+      z-index: 1;
+      box-sizing: border-box;
+    }
+  }
+
+  // Pregnancy/Baby: room above first row so long floated labels don’t overlap the step title
+  .form-grid.step-pregnancy-grid {
+    padding-top: 1rem;
+    margin-top: 0.25rem;
+  }
+
+  @media (min-width: 900px) {
+    .form-grid.step-pregnancy-grid {
+      padding-top: 1.35rem;
+    }
+  }
+
+  // Hospital / birth center: long label — span 2 on wide layouts; keep label low enough vs step title
+  .form-field.hospital-label {
+    @media (min-width: 768px) {
+      grid-column: span 2;
+    }
+  }
+
+  .form-field.hospital-label .form-floating-label {
+    max-width: 100%;
+    line-height: 1.25;
+  }
+
+  .form-field.hospital-label .form-label--active {
+    top: -1.72rem;
+    background: #fff;
+    padding-right: 0.2em;
+  }
+
+  @media (max-width: 899px) {
+    .form-field.hospital-label .form-label--active {
+      top: -1.6rem;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .form-field.hospital-label .form-label--active {
+      top: -1.85rem;
+    }
+    .form-field.hospital-label .form-input {
+      padding-top: 0.55rem;
+    }
+  }
+
+  // What # pregnancy/baby — short label position tweak
+  .form-field.pregnancy-number-label .form-floating-label {
+    top: -0.2rem;
+  }
+  .form-field.pregnancy-number-label .form-label--active {
+    top: -1.2rem;
+  }
+
+  // Comprehensive date input text hiding for pregnancy step
+  .pregnancy-date-input:not(:focus):not(:valid)::-webkit-datetime-edit {
+    color: transparent !important;
+  }
+  .pregnancy-date-input:not(:focus):not(:valid)::-webkit-datetime-edit-fields-wrapper {
+    color: transparent !important;
+  }
+  .pregnancy-date-input:not(:focus):not(:valid)::-webkit-datetime-edit-text {
+    color: transparent !important;
+  }
+  .pregnancy-date-input:not(:focus):not(:valid)::-webkit-datetime-edit-month-field {
+    color: transparent !important;
+  }
+  .pregnancy-date-input:not(:focus):not(:valid)::-webkit-datetime-edit-day-field {
+    color: transparent !important;
+  }
+  .pregnancy-date-input:not(:focus):not(:valid)::-webkit-datetime-edit-year-field {
+    color: transparent !important;
+  }
+  .pregnancy-date-input:not(:focus):not(:valid)::-webkit-calendar-picker-indicator {
+    color: transparent !important;
+  }
+  .pregnancy-date-input:not(:focus):not(:valid)::-webkit-inner-spin-button {
+    display: none !important;
+  }
+  .pregnancy-date-input:not(:focus):not(:valid)::-webkit-clear-button {
+    display: none !important;
+  }
+  .pregnancy-date-input:not(:focus):not(:valid)::-webkit-outer-spin-button {
+    display: none !important;
+  }
+  .pregnancy-date-input:not(:focus):not(:valid)::-webkit-input-placeholder {
+    color: transparent !important;
+  }
+  .pregnancy-date-input:not(:focus):not(:valid)::-moz-placeholder {
+    color: transparent !important;
+  }
+  .pregnancy-date-input:not(:focus):not(:valid):-ms-input-placeholder {
+    color: transparent !important;
+  }
+  .pregnancy-date-input:not(:focus):not(:valid)::placeholder {
+    color: transparent !important;
+  }
+
+  // Additional comprehensive date input hiding for all date inputs
+  input[type="date"]:not(:focus):not(:valid)::-webkit-datetime-edit {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-webkit-datetime-edit-fields-wrapper {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-webkit-datetime-edit-text {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-webkit-datetime-edit-month-field {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-webkit-datetime-edit-day-field {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-webkit-datetime-edit-year-field {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-webkit-calendar-picker-indicator {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-webkit-inner-spin-button {
+    display: none !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-webkit-clear-button {
+    display: none !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-webkit-outer-spin-button {
+    display: none !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-webkit-input-placeholder {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-moz-placeholder {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid):-ms-input-placeholder {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::placeholder {
+    color: transparent !important;
+  }
+
+  // Firefox specific date input hiding
+  input[type="date"]:not(:focus):not(:valid)::-moz-datetime-edit {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-moz-datetime-edit-fields-wrapper {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-moz-datetime-edit-text {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-moz-datetime-edit-month-field {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-moz-datetime-edit-day-field {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-moz-datetime-edit-year-field {
+    color: transparent !important;
+  }
+
+  // Edge/IE specific date input hiding
+  input[type="date"]:not(:focus):not(:valid)::-ms-datetime-edit {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-ms-datetime-edit-fields-wrapper {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-ms-datetime-edit-text {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-ms-datetime-edit-month-field {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-ms-datetime-edit-day-field {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::-ms-datetime-edit-year-field {
+    color: transparent !important;
+  }
+
+  // Nuclear option - completely hide date input content when empty
+  input[type="date"]:not(:focus):not(:valid) {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid) * {
+    color: transparent !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::before {
+    content: none !important;
+  }
+  input[type="date"]:not(:focus):not(:valid)::after {
+    content: none !important;
+  }
+
+  // Comprehensive number input text hiding for pregnancy step
+  .pregnancy-number-input:not(:focus):not(:valid) {
+    color: transparent !important;
+  }
+  .pregnancy-number-input:not(:focus):placeholder-shown {
+    color: transparent !important;
+  }
+  .pregnancy-number-input:not(:focus):not(:valid)::-webkit-inner-spin-button {
+    display: none !important;
+  }
+  .pregnancy-number-input:not(:focus):not(:valid)::-webkit-outer-spin-button {
+    display: none !important;
+  }
+  .pregnancy-number-input:not(:focus):not(:valid)::-moz-inner-spin-button {
+    display: none !important;
+  }
+  .pregnancy-number-input:not(:focus):not(:valid)::-moz-outer-spin-button {
+    display: none !important;
+  }
+
+  // React DatePicker integration styles
+  .react-datepicker-wrapper {
+    width: 100%;
+  }
+  
+  .react-datepicker__input-container {
+    width: 100%;
+  }
+  
+  .react-datepicker__input-container input {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    border: none;
+    border-bottom: 2px solid #bdbdbd;
+    border-radius: 0;
+    background: transparent;
+    font-size: 16px;
+    color: rgba(0,0,0,0.87);
+    padding: 0 0 0.4rem 0;
+    margin-bottom: 0.1rem;
+    transition: border-color 0.2s;
+    box-shadow: none;
+    outline: none;
+    height: 40px;
+    font-family: 'Roboto', Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.2;
+    box-sizing: border-box;
+  }
+  
+  .react-datepicker__input-container input:focus {
+    border-bottom: 2px solid #00897b;
+  }
+  
+  .react-datepicker__input-container input::placeholder {
+    color: transparent !important;
+  }
+  
+  .react-datepicker__input-container input:focus::placeholder {
+    color: transparent !important;
+  }
+
+  // DatePicker calendar popup styling
+  .datepicker-popper {
+    z-index: 1000 !important;
+  }
+  
+  .datepicker-popper .react-datepicker {
+    background-color: white !important;
+    border: 1px solid #ccc !important;
+    border-radius: 4px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  }
+  
+  .datepicker-popper .react-datepicker__header {
+    background-color: #f8f9fa !important;
+    border-bottom: 1px solid #dee2e6 !important;
+  }
+  
+  .datepicker-popper .react-datepicker__month-container {
+    background-color: white !important;
+  }
+  
+  .datepicker-popper .react-datepicker__day {
+    background-color: white !important;
+  }
+  
+  .datepicker-popper .react-datepicker__day:hover {
+    background-color: #e9ecef !important;
+  }
+  
+  .datepicker-popper .react-datepicker__day--selected {
+    background-color: #00897b !important;
+    color: white !important;
+  }
+  
+  .datepicker-popper .react-datepicker__day--keyboard-selected {
+    background-color: #00897b !important;
+    color: white !important;
+  }
+
+  .form-input[data-type="textarea"],
+  textarea.form-input {
+    min-height: 80px;
+    resize: vertical;
+    padding-top: 2.2rem;
+    padding-bottom: 0.5rem;
+    height: auto;
+  }
+
+  /* Last in file: media blocks above also set .form-floating-label position — keep stacked labels in normal flow */
+  .form-field-label-above label.form-floating-label,
+  .form-field-label-above label.form-floating-label.form-label--active {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    display: block !important;
+    width: 100%;
+    box-sizing: border-box;
+    white-space: normal !important;
+  }
+
+  .form-field-label-above textarea.form-input[data-type='textarea'],
+  .form-field-label-above textarea.form-input {
+    padding-top: 0;
+    margin-top: 0;
+  }
+} 

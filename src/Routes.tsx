@@ -1,0 +1,107 @@
+import NavLayout from '@/common/layouts/NavLayout';
+import { AuthPublicRoutes, AuthRoutes } from '@/features/auth/AuthRoutes';
+import ClientLogin from '@/features/auth/ClientLogin';
+import SetPassword from '@/features/auth/SetPassword';
+import ClientRoutes from '@/features/clients/ClientRoutes';
+import Home from '@/features/dashboard-home/Home';
+import ClientDashboard from '@/features/client-dashboard/ClientDashboard';
+import NotFound from '@/features/not-found/NotFound';
+import PipelineRoutes from '@/features/pipeline/PipelineRoutes';
+import RequestRoutes from '@/features/request/RequestRoutes';
+import { Route, Routes } from 'react-router-dom';
+import {
+  BillingPortalRoute,
+  ClientPortalRoute,
+  NonBillingOnlyRoute,
+  PrivateRoute,
+  PublicOnlyRoute,
+  StaffCrmRoute,
+} from './common/components/routes/ProtectedRoutes';
+import DashboardLayout from './common/layouts/DashboardLayout';
+import { DemographicsRoute } from './features/demographics/DemographicsRoute';
+import { FinancialRoute } from './features/financial/FinancialRoute';
+import CreateCustomerRoutes from './features/clients/create-customer/createCustomerRoute';
+import ContractRoutes from './features/contracts/ContractRoutes';
+import HoursRoutes from './features/hours/HoursRoute';
+import InboxRoutes from './features/inbox/InboxRoutes';
+import QuickBooksRoutes from './features/integrations/QuickBooksRoutes';
+import InvoiceRoute from './features/InvoicesPage/InvoiceRoute';
+import MyAccountRoutes from './features/my-account/MyAccountRoutes';
+import PaymentsRoute from './features/payments/PaymentsRoute';
+import ProfileRoutes from './features/profiles/ProfileRoutes';
+import TeamRoutes from './features/teams/teamRoutes';
+import DoulaDashboardRoutes from './features/doula-dashboard/DoulaDashboardRoutes';
+import ContractSignedPage from './pages/ContractSignedPage';
+import BillingPortalRoutes from './features/billing-portal/BillingPortalRoutes';
+import {
+  LegacySigningRedirect,
+  PublicSigningEntry,
+} from './features/public-signing/PublicSigningEntry';
+
+const AppRoutes = () => (
+  <Routes>
+    {/* Client Portal Auth Routes - Must be first, No Sidebar, Always Accessible */}
+    {/* These routes are completely standalone, outside all wrappers */}
+    <Route path='/auth/set-password' element={<SetPassword />} />
+    <Route path='/auth/client-login' element={<ClientLogin />} />
+    <Route path='/signing/:token' element={<LegacySigningRedirect />} />
+    <Route path='/signing' element={<PublicSigningEntry />} />
+
+    <Route>
+      <Route element={<NavLayout />}>
+        {RequestRoutes()}
+        <Route element={<PublicOnlyRoute />}>
+          {AuthRoutes()}
+          {AuthPublicRoutes()}
+        </Route>
+      </Route>
+    </Route>
+
+    {/* Contract Signed Success Page - No Sidebar, No Auth */}
+    <Route path='/contract-signed' element={<ContractSignedPage />} />
+
+    <Route>
+      <Route element={<DashboardLayout />}>
+        <Route element={<PrivateRoute />}>
+          <Route element={<BillingPortalRoute />}>
+            {BillingPortalRoutes()}
+          </Route>
+          <Route element={<NonBillingOnlyRoute />}>
+            <Route index element={<Home />} />
+            {MyAccountRoutes()}
+            <Route element={<ClientPortalRoute />}>
+              <Route
+                path='/profile'
+                element={<ClientDashboard view='profile' />}
+              />
+              <Route
+                path='/billing'
+                element={<ClientDashboard view='billing' />}
+              />
+            </Route>
+            <Route element={<StaffCrmRoute />}>
+              {ContractRoutes()}
+              {PipelineRoutes()}
+              {ClientRoutes()}
+              {PaymentsRoute()}
+              {HoursRoutes()}
+              {ProfileRoutes()}
+              {TeamRoutes()}
+              {InboxRoutes()}
+              {QuickBooksRoutes()}
+              {CreateCustomerRoutes()}
+              {InvoiceRoute()}
+              {FinancialRoute()}
+              {DemographicsRoute()}
+              {DoulaDashboardRoutes()}
+            </Route>
+          </Route>
+        </Route>
+      </Route>
+    </Route>
+
+    <Route path='*' element={<NotFound />} />
+  </Routes>
+);
+
+export default AppRoutes;
